@@ -3,7 +3,7 @@ Welcome to the self-learning-hbase wiki!
 Hbase version: 2.3.6
 
 > 本地无法连接云端HBase？
-在hbase-site.xml中添加hostname, 如bigdata
+在hbase-site.xml中添加master的hostname, 如bigdata
 ```xml
 <property>
     <name>hbase.master.hostname</name>
@@ -27,4 +27,18 @@ Hbase version: 2.3.6
 4. 执行删除命令rmr /hbase/meta-region-server
 5. 退出zookeeper客户端, quit
 6. 重启hbase, 问题解决
+```
+
+> 使用admin.tableExists一直卡住
+
+可以尝试如下方法看到异常信息,
+```
+在类 RpcRetryingCallerImpl 的 callWithRetries 方法下的 ExceptionUtil.rethrowIfInterrupt(t) 打上断点即可看到异常信息,
+如: Call to hostname/hostname_ip:16020 failed on connection exception: org.apache.hbase.thirdparty.io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: hostname/hostname_ip:16020
+解决办法:
+在hbase-site.xml中添加regionserver的hostname, 如bigdata
+<property>
+  <name>hbase.regionserver.hostname</name>
+  <value>bigdata</value>
+</property>
 ```
