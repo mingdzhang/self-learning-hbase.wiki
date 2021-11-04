@@ -17,6 +17,7 @@ Hbase version: 2.3.6
 ```
 
 > org.apache.hadoop.hbase.PleaseHoldException: Master is initializing
+
 出现问题的原因是因为重装hbase, 或者是改主机hostname等原因, 旧的元数据信息没有删除
 ```
 1. 打开zookeeper客户端, 如果是kafka带的zookeeper, 就是kafka/bin目录下的 zookeeper-shell.sh, 自带的zookeeper是zookeeper-client
