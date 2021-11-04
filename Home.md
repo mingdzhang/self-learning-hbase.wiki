@@ -31,12 +31,14 @@ Hbase version: 2.3.6
 
 > 使用admin.tableExists一直卡住
 
-可以尝试如下方法看到异常信息,
-```
-在类 RpcRetryingCallerImpl 的 callWithRetries 方法下的 ExceptionUtil.rethrowIfInterrupt(t) 打上断点即可看到异常信息,
+可以尝试在类 RpcRetryingCallerImpl 的 callWithRetries 方法下的 ExceptionUtil.rethrowIfInterrupt(t) 打上断点即可看到异常信息
+
 如: Call to hostname/hostname_ip:16020 failed on connection exception: org.apache.hbase.thirdparty.io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: hostname/hostname_ip:16020
+
 解决办法:
 在hbase-site.xml中添加regionserver的hostname, 如bigdata
+
+```xml
 <property>
   <name>hbase.regionserver.hostname</name>
   <value>bigdata</value>
