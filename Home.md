@@ -59,6 +59,11 @@ StoreFile底层是以HFile的格式存储, HFile是HBase中KeyValue数据的存�
 
 在写Mem Store时候会写一份HLog, 防止机器宕机, 导致内存中的数据没刷到磁盘. HLog是顺序写磁盘的.
 
+***
+
+Coprocessor 协同处理器
+
+HBase存在一定的缺陷例如无法简单的维护二级索引, 求和/排序/技术等简单操作需要通过Client走速度慢的MapReduce, 为了解决这些问题HBase提供了Coprocessor协处理器来让用户可以在server端运行自己的代码.
 
 ***
 
